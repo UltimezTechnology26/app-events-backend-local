@@ -41,6 +41,7 @@ const admin_user = require('../controllers/admin_panel/app/user')
 const { professionalsClaimsRouter } = require('../src/modules/professionals-claims/professionals-claims.controller')
 const { professionalsDeleteLifecycleRouter } = require('../src/modules/professionals-delete-lifecycle/professionals-delete-lifecycle.controller')
 const { professionalsAuditRouter } = require('../src/modules/professionals-audit/professionals-audit.controller')
+const { professionalsEmailAuditRouter } = require('../src/modules/professionals-email-audit/professionals-email-audit.controller')
 const { adminFollowersRouter } = require('../src/modules/professionals-followers/professionals-followers.controller')
 const { sourcesRouter } = require('../src/modules/sources/sources.controller')
 const { academyCoursesRouter } = require('../src/modules/academy-admin/academy-admin.courses.controller')
@@ -233,6 +234,10 @@ router.use('/users_delete_lifecycle_v2', professionalsDeleteLifecycleRouter)
 // controllers/admin_panel/app/user.js into src/modules/professionals-audit/**. Mounted at a
 // temporary `_v2` prefix, parallel to the untouched legacy '/users' mount above.
 router.use('/users_audit_v2', professionalsAuditRouter)
+
+// Professionals email audit: read-only counts and lists of professionals with / without an email ID and
+// the emails shared by more than one professional. New feature, mounted directly (no legacy route).
+router.use('/users_email_audit_v2', professionalsEmailAuditRouter)
 
 // Sources admin section: read-only display of the two BigQuery-only Company_Sources_Urls /
 // Professional_Sources_Urls tables, migrated into real Mongo collections so MongoDB is the store
